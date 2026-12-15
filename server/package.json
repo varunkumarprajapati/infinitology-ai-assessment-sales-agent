@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "node --watch src/server.ts",
     "start": "node src/server.ts",
+    "build": "npm run typecheck",
     "typecheck": "tsc --noEmit",
     "test": "node --test src/sales-data.test.ts"
   },

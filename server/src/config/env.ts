@@ -18,14 +18,20 @@ if (!parsedEnv.success) {
 const currentEnv: Environment = parsedEnv.data;
 
 dotenv.config({
-  path: path.resolve(process.cwd(), `.env.${currentEnv}`),
+  path: [
+    path.resolve(process.cwd(), `.env.${currentEnv}`),
+    path.resolve(process.cwd(), ".env"),
+  ],
   override: false,
 });
 
 const EnvVariablesSchema = z.object({
   NODE_ENV: z.literal(currentEnv).default(currentEnv),
   PORT: z.coerce.number().int().min(1).max(65535).default(8080),
-  GEMINI_API_KEY: z.string({ error: "GEMINI_API_KEY is required" }),
+  GEMINI_API_KEY: z
+    .string({ error: "GEMINI_API_KEY is required" })
+    .trim()
+    .min(1, { error: "GEMINI_API_KEY is required" }),
 });
 
 const parsedVariables = EnvVariablesSchema.safeParse({
