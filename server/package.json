@@ -1,0 +1,31 @@
+{
+  "name": "infinitologyai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/sales-data.test.ts"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/google-genai": "^2.3.9",
+    "@langchain/langgraph": "^1.7.9",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "http-errors": "^2.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/http-errors": "^2.0.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
