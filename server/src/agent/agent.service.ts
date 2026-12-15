@@ -1,6 +1,6 @@
 import { tool, type StructuredToolInterface } from "@langchain/core/tools";
 import { z } from "zod";
-import type { PlaybookSection } from "../sales-data/index.ts";
+import type { PlaybookSection, SalesRecord } from "../sales-data/index.ts";
 import type { AgentRepository } from "./agent.repository.ts";
 import type {
   DateChangeProposal,
@@ -36,6 +36,10 @@ export class AgentService {
     decision: Decision,
   ): Promise<AgentTurnOutput> {
     return this.salesAgent.resumeInterrupt(threadId, decision);
+  }
+
+  getAllRecords(): SalesRecord[] {
+    return this.agentRepository.getAllRecords();
   }
 
   get_overdue_followups(referenceDate?: string): FollowUpResult {

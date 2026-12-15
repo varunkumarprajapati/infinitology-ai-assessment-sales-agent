@@ -90,6 +90,10 @@ export class AgentRepository {
     this.playbookSections = playbookSections;
   }
 
+  getAllRecords(): SalesRecord[] {
+    return [...this.records];
+  }
+
   get_overdue_followups(
     referenceDate = assessmentReferenceDate,
   ): FollowUpResult {

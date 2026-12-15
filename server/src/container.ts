@@ -5,6 +5,7 @@ import { loadStartupSalesData } from './sales-data/index.ts';
 import { ChatController } from './chat/chat.controller.ts';
 import { createChatRouter } from './chat/chat.routes.ts';
 import { ChatService } from './chat/chat.service.ts';
+import { createSalesRecordsRouter } from './sales-records/sales-records.routes.ts';
 
 export async function createContainer() {
   const salesData = await loadStartupSalesData();
@@ -21,5 +22,6 @@ export async function createContainer() {
 
   return {
     chatRouter: createChatRouter(chatController),
+    salesRecordsRouter: createSalesRecordsRouter(agentService),
   };
 }
